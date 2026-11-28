@@ -6,8 +6,8 @@ A equipe saiu e o app nao roda mais.
 
 ## Aluno
 
-- Nome:
-- Matricula:
+- Nome: Kayke Gabriel M. A. de Carvalho
+- Matricula: 12501086
 
 ## Como rodar
 
