@@ -1,14 +1,14 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { initializeApp } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
 
 // Configuracao do Firebase do app
 const firebaseConfig = {
-  apiKey: 'AIzaSyD8kQ3vN7xLp2RtYb5WmC9eHj4sFu6gZa0',
-  authDomain: 'catalogo-produtos-7f3a2.firebaseapp.com',
-  projectId: 'catalogo-produtos-7f3a2',
-  storageBucket: 'catalogo-produtos-7f3a2.firebasestorage.app',
-  messagingSenderId: '418820037615',
-  appId: '1:418820037615:web:3f9a1c7e5b2d4a6c8e0f12',
+  apiKey: process.env.EXPO_PUBLIC_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_MESSAGE_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
