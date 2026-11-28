@@ -5,18 +5,22 @@ import { INTERVALO_ATUALIZACAO } from '../config';
 import { listarAvaliacoes } from '../services/avaliacoes';
 
 export default function DetalheScreen({ route }) {
-  const { produtoId } = route.params;
+  const produtoId = route.params?.id;
   const [produto, setProduto] = useState(null);
   const [avaliacoes, setAvaliacoes] = useState([]);
 
   useEffect(() => {
+    if (!produtoId) return;
+
     buscarProduto(produtoId).then(setProduto);
     listarAvaliacoes(produtoId).then(setAvaliacoes);
 
     // atualiza o preco enquanto a tela esta aberta
-    setInterval(() => {
+    const intervalo = setInterval(() => {
       buscarProduto(produtoId).then(setProduto);
     }, INTERVALO_ATUALIZACAO);
+
+    return () => clearInterval(intervalo);
   }, [produtoId]);
 
   if (!produto) return <ActivityIndicator style={styles.container} />;
