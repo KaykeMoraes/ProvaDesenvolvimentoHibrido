@@ -36,4 +36,6 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 | Arquivo | Problema | Risco | Como corrigi |
 | ------- | -------- | ----- | ------------ |
-|         |          |       |              |
+| `App.js` | O app executava um `entrar("aluno@uva.br")` automatico na inicializacao, criando uma sessao falsa sem autenticacao real | Login sem sentido para o usuario e token temporario gerado localmente | Removi o efeito de login automatico; a sessao passa a ser gerenciada apenas pelas funcoes do novo fluxo de token |
+| `src/services/sessao.js` | O token era gerado com `AsyncStorage.setItem` e armazenado em texto simples no armazenamento local | Exposicao de credenciais em um local nao seguro e funcionamento de migracao confuso | Substitui o login por `guardarToken`, que valida o token e o salva no `expo-secure-store`; `obterToken` recupera o valor seguro e `limparToken` remove a sessao |
+| `src/services/sessao.js` | A versao antiga podia deixar uma copia do token em `AsyncStorage` na chave `token` | A informacao sensivel podia continuar armazenada mesmo depois da troca de armazenamento | Ao guardar, ler ou limpar o token, removo a chave antiga do `AsyncStorage` para migrar a sessao ao armazenamento seguro |
